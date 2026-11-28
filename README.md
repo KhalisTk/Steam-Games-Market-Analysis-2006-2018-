@@ -40,13 +40,31 @@ About 27,000 Steam games were analysed in **PostgreSQL** and presented in an int
 
 The view also keeps `appid`, `name`, `developer`, `genres`, `price`, `average_playtime` and `median_playtime` from the source table.
 
-![Dashboard](Dashboard/Steam Games Market (2006-2018).pdf)
+Dashboard
+
+<a href="https://github.com/user-attachments/assets/16cc3147-bc6a-4caa-bce9-0c7b0186d353">
+  <img width="700" alt="Steam Games Market dashboard" src="https://github.com/user-attachments/assets/16cc3147-bc6a-4caa-bce9-0c7b0186d353" />
+</a>
 
 ## Key findings
 
 All ratings use games with **50+ reviews** so the percentages are reliable. Prices have no currency in the source file and are most likely GBP.
 
 ### 1. Which genres get the best reviews?
+
+| Genre | Games | Avg rating | Avg price |
+|---|---|---|---|
+| Indie | 7,861 | 75.4% | 6.22 |
+| Adventure | 4,552 | 75.2% | 7.54 |
+| Casual | 3,329 | 74.8% | 4.47 |
+| RPG | 2,310 | 74.7% | 8.55 |
+| Action | 5,278 | 73.6% | 7.90 |
+| Strategy | 2,548 | 72.5% | 8.39 |
+| Simulation | 2,396 | 70.7% | 9.09 |
+| Sports | 523 | 70.7% | 10.96 |
+| Racing | 461 | 70.0% | 9.55 |
+
+*Results from [`Q1_Genres.csv`](Data%20(.csv)/Q1_Genres.csv), the output of Q1 in [`SQL/SqlQuery.sql`](SQL/SqlQuery.sql).*
 
 Indie games are the best-reviewed genre (**75.4% positive**), while pricier genres such as Sports, Racing and Simulation score lowest (**70–71%**).
 
@@ -62,6 +80,8 @@ The gap is about 5 percentage points. It is small, but it puts Racing (70.0%) ri
 | 15 to 30 | 1,207 | 77.9% | ~8 hrs |
 | 30 and above | 263 | 73.8% | ~24 hrs |
 
+*Results from [`Q2_Price_Bands.csv`](Data%20(.csv)/Q2_Price_Bands.csv), the output of Q2 in [`SQL/SqlQuery.sql`](SQL/SqlQuery.sql).*
+
 - **Mid-priced games get the best reviews:** 5–15 (77.3%) and 15–30 (77.9%).
 - **Games under 5 score lowest (71.3%)**, even below free games (72.1%). Cheaper does not mean better rated.
 - The 5–15 band is the largest (4,639 games) and 30+ the smallest (263 games), so the 30+ average is less reliable than the others.
@@ -69,11 +89,44 @@ The gap is about 5 percentage points. It is small, but it puts Racing (70.0%) ri
 
 ### 3. How has Steam changed year by year?
 
+| Year | Games released | Avg rating | % free |
+|---|---|---|---|
+| 2006 | 48 | 81.1% | 14.6% |
+| 2007 | 93 | 81.2% | 6.5% |
+| 2008 | 145 | 77.8% | 5.5% |
+| 2009 | 305 | 76.0% | 3.3% |
+| 2010 | 238 | 74.5% | 3.4% |
+| 2011 | 239 | 73.3% | 6.7% |
+| 2012 | 320 | 76.0% | 7.5% |
+| 2013 | 418 | 75.7% | 7.2% |
+| **2014** | **1,555** | **71.1%** | 5.3% |
+| 2015 | 2,597 | 72.1% | 7.2% |
+| 2016 | 4,361 | 73.7% | 10.1% |
+| 2017 | 6,357 | 74.3% | 9.4% |
+| 2018 | 8,160 | 77.6% | 10.5% |
+
+*Results from [`Q3_Year.csv`](Data%20(.csv)/Q3_Year.csv), the output of Q1 in [`SQL/SqlQuery.sql`](SQL/SqlQuery.sql).*
+
 - Releases surged in **2014** (418 → 1,555 games, nearly 4×), and average ratings dipped to their **lowest (71.1%)** in the same year.
 - Ratings then rose steadily to **77.6% by 2018**, while releases kept growing to **8,160 games a year** (about 20× 2013).
 - Possible reasons, not tested here: more developers learning to make and launch games on Steam over time. The 2018 figure may also be inflated, since recent games needed to be popular to reach 50 reviews by early 2019.
 
 ### 4. Which developers consistently make well-rated games?
+
+| Rank | Developer | Games | Avg rating | Owners (min) |
+|---|---|---|---|---|
+| 1 | VisualArts/Key | 7 | 96.7% | 140,000 |
+| 2 | Nickervision Studios | 7 | 96.2% | 300,000 |
+| 3 | 07th Expansion | 9 | 95.8% | 160,000 |
+| 3 | NEKO WORKs | 6 | 95.8% | 1,950,000 |
+| 5 | Wadjet Eye Games | 8 | 94.1% | 460,000 |
+| 6 | BioWare | 5 | 93.5% | 3,600,000 |
+| 7 | Relic Entertainment | 8 | 92.7% | 10,000,000 |
+| 8 | Hanako Games | 5 | 92.2% | 290,000 |
+| 9 | Zachtronics | 7 | 91.9% | 1,170,000 |
+| 10 | Croteam | 5 | 91.7% | 4,700,000 |
+
+*Results from [`Q4_Developers.csv`](Data%20(.csv)/Q4_Developers.csv), the output of Q1 in [`SQL/SqlQuery.sql`](SQL/SqlQuery.sql).*
 
 Among developers with 5+ well-reviewed games, the top of the list is mostly niche studios such as **VisualArts/Key (96.7%)**. A few combine top ratings with mass reach, for example **Relic Entertainment (92.7%, 10M+ owners)**.
 
@@ -88,7 +141,7 @@ Among developers with 5+ well-reviewed games, the top of the list is mostly nich
 
 1. **Loaded** `steam.csv` into PostgreSQL (`CREATE TABLE` + `\copy`).
 2. **Cleaned** it with a view (`games`) that adds three columns: `rating_pct` (% of reviews that are positive), `owners_min` (lower bound of the owners range, e.g. `20000-50000` becomes 20000) and `release_year`.
-3. **Analysed** four questions in SQL using CTEs, `CASE` price bands, a `JOIN` against a genre list, `HAVING` and the `RANK()` window function. See [`sql/queries.sql`](sql/queries.sql).
+3. **Analysed** four questions in SQL using CTEs, `CASE` price bands, a `JOIN` against a genre list, `HAVING` and the `RANK()` window function. See [`SQL/SqlQuery.sql`](SQL/SqlQuery.sql).
 4. **Built** an interactive Power BI dashboard with DAX measures, a genre table (genres split into rows in Power Query) and cross-filtering between charts.
 
 ## Limitations
@@ -106,8 +159,8 @@ Among developers with 5+ well-reviewed games, the top of the list is mostly nich
 ```
 ├── README.md
 ├── sql/queries.sql
-├── Data (.csv)/      q1–q4 result CSVs
-└── dashboard/        dashboard.pbix, dashboard.pdf, dashboard.png
+├── Data (.csv)/      Q1-Q4 result CSVs
+└── dashboard/        Steam Games Market (2006-2018).pbix, Steam Games Market (2006-2018).pdf,
 ```
 
 ## Tools
@@ -115,4 +168,5 @@ Among developers with 5+ well-reviewed games, the top of the list is mostly nich
 PostgreSQL · SQL · Power BI · DAX · Power Query
 
 ---
+
 *Analysis by Ahmad Khalis Bin Tengku Kamaludin · [LinkedIn](https://www.linkedin.com/in/ahmad-khalis-47112b2b9/) · [GitHub](https://github.com/KhalisTk)*
