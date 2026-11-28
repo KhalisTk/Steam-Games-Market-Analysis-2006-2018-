@@ -1,0 +1,6 @@
+price_band,games,avg_rating_pct,avg_median_playtime_min
+1: Free,1561,72.1,704
+2: Under 5,4148,71.3,182
+3: 5 to 15,4639,77.3,214
+4: 15 to 30,1207,77.9,489
+5: 30 and above,263,73.8,1439
