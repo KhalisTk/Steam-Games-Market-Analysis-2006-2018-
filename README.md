@@ -40,7 +40,7 @@ About 27,000 Steam games were analysed in **PostgreSQL** and presented in an int
 
 The view also keeps `appid`, `name`, `developer`, `genres`, `price`, `average_playtime` and `median_playtime` from the source table.
 
-![Dashboard](dashboard/dashboard.png)
+![Dashboard](Dashboard/Steam Games Market (2006-2018).pdf)
 
 ## Key findings
 
